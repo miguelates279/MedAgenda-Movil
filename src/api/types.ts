@@ -18,14 +18,29 @@ export interface CreateUserDto {
   user_phone_number: string;
   user_email_address: string;
   password: string;
+  data_consent: true;
+  data_policy_version: string;
+  data_policy_hash: string;
   birth_date?: string;
-  gender?: 'M' | 'F' | 'O';
+  gender?: "M" | "F" | "O";
   address?: string;
   city?: string;
   state?: string;
   country?: string;
   emergency_contact_name?: string;
   emergency_contact_phone?: string;
+}
+
+export interface DataPolicyDocument {
+  version: string;
+  published_at: string;
+  title: string;
+  responsible: {
+    name: string;
+    contact_emails: string[];
+  };
+  sections: { title: string; body: string }[];
+  hash: string;
 }
 
 export interface UserProfile {
@@ -38,7 +53,7 @@ export interface UserProfile {
   user_phone_number: string;
   user_email_address: string;
   birth_date?: string | null;
-  gender?: 'M' | 'F' | 'O' | null;
+  gender?: "M" | "F" | "O" | null;
   address?: string | null;
   city?: string | null;
   state?: string | null;
@@ -102,7 +117,7 @@ export type UserClinic = Record<string, unknown>;
 export interface AdminClinic {
   clinic_id: number;
   clinic_name: string;
-  role_within_clinic: 'Admin' | 'Owner';
+  role_within_clinic: "Admin" | "Owner";
   role_description: string | null;
 }
 
@@ -121,7 +136,7 @@ export interface CreateClinicDto {
   specialty_ids?: number[];
 }
 
-export type ClinicMemberRole = 'Owner' | 'Admin' | 'Doctor' | 'Employee';
+export type ClinicMemberRole = "Owner" | "Admin" | "Doctor" | "Employee";
 
 export interface ClinicManagement extends Clinic {
   clinic_city_id: number;
@@ -130,7 +145,7 @@ export interface ClinicManagement extends Clinic {
   state_id: number;
   state_name: string;
   city_name: string;
-  role_within_clinic: 'Owner' | 'Admin';
+  role_within_clinic: "Owner" | "Admin";
   clinic_opening_time: string | null;
   clinic_close_time: string | null;
   clinic_average_appointment_time: number | null;
@@ -190,23 +205,23 @@ export interface AppointmentSlot {
 }
 
 export type AppointmentAvailabilityStatus =
-  | 'available'
-  | 'booked'
-  | 'break'
-  | 'past'
-  | 'too_soon'
-  | 'unavailable'
-  | 'current';
+  | "available"
+  | "booked"
+  | "break"
+  | "past"
+  | "too_soon"
+  | "unavailable"
+  | "current";
 
 export interface AppointmentAvailability {
   clinic_id: number;
   doctor_id: number;
   date: string;
-  time_zone: 'America/Bogota';
+  time_zone: "America/Bogota";
   server_now: string;
   minimum_advance_minutes: number;
   duration_minutes: number;
-  unavailable_reason: 'closed' | 'weekend' | null;
+  unavailable_reason: "closed" | "weekend" | null;
   slots: {
     start_date_time: string;
     end_date_time: string;
@@ -215,17 +230,17 @@ export interface AppointmentAvailability {
 }
 
 export type AppointmentStatus =
-  | 'scheduled'
-  | 'confirmed'
-  | 'waiting'
-  | 'called'
-  | 'in_progress'
-  | 'completed'
-  | 'cancelled'
-  | 'no_show';
+  | "scheduled"
+  | "confirmed"
+  | "waiting"
+  | "called"
+  | "in_progress"
+  | "completed"
+  | "cancelled"
+  | "no_show";
 
 export type AppointmentAction =
-  'confirm' | 'check_in' | 'call' | 'start' | 'complete' | 'no_show' | 'cancel';
+  "confirm" | "check_in" | "call" | "start" | "complete" | "no_show" | "cancel";
 
 export interface AppointmentState {
   appointment_id: number;
@@ -243,7 +258,7 @@ export interface AppointmentState {
 export interface DispatchClinic {
   clinic_id: number;
   clinic_name: string;
-  role_within_clinic: 'Owner' | 'Admin' | 'Employee';
+  role_within_clinic: "Owner" | "Admin" | "Employee";
 }
 
 export interface DoctorAppointmentView {

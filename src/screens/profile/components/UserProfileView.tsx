@@ -1,24 +1,25 @@
-import React from 'react';
-import { ScrollView, Text, View, useWindowDimensions } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
-import { Badge, Button } from '../../../components';
-import { UserProfile } from '../../../api/types';
-import { AppMode } from '../../../context/AuthContext';
-import { ModeSelector } from './ModeSelector';
-import { ClaySurface, ClayPressable } from '../../../components/ClaySurface';
-import { tokens } from '../../../theme/tokens';
+import React from "react";
+import { ScrollView, Text, View, useWindowDimensions } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
+import { Badge, Button } from "../../../components";
+import { UserProfile } from "../../../api/types";
+import { AppMode } from "../../../context/AuthContext";
+import { ModeSelector } from "./ModeSelector";
+import { ClaySurface, ClayPressable } from "../../../components/ClaySurface";
+import { tokens } from "../../../theme/tokens";
 
 export interface UserProfileViewProps {
   user: UserProfile;
   fullName: string;
   initials: string;
   roleText: string;
-  roleBadgeVariant: 'primary' | 'info' | 'success';
+  roleBadgeVariant: "primary" | "info" | "success";
   activeMode: AppMode | null;
   availableModes: AppMode[];
   onSelectMode: (mode: AppMode) => void;
   onLogout: () => void;
   onCreateClinic: () => void;
+  onViewDataPolicy: () => void;
 }
 
 export const UserProfileView: React.FC<UserProfileViewProps> = ({
@@ -32,6 +33,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
   onSelectMode,
   onLogout,
   onCreateClinic,
+  onViewDataPolicy,
 }) => {
   const { fontScale } = useWindowDimensions();
   const avatarSize = tokens.layout.avatarProfile * Math.max(1, fontScale);
@@ -48,12 +50,12 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
           className="shrink-0 rounded-full bg-med-primary items-center justify-center mb-3.5"
         >
           <Text className="text-med-on-primary text-3xl font-bold uppercase tracking-wider">
-            {initials || 'U'}
+            {initials || "U"}
           </Text>
         </ClaySurface>
 
         <Text className="text-xl font-bold text-med-text-main mb-1 text-center px-4">
-          {fullName || 'Usuario'}
+          {fullName || "Usuario"}
         </Text>
 
         <Text className="text-sm text-med-text-muted mb-3.5 text-center px-4 max-w-full">
@@ -62,10 +64,10 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
 
         <View className="items-center justify-center w-full">
           <Badge
-            text={'Cuenta: ' + roleText}
+            text={"Cuenta: " + roleText}
             variant={roleBadgeVariant}
             className="self-center px-3.5 py-1"
-            style={{ alignSelf: 'center' }}
+            style={{ alignSelf: "center" }}
             textClassName="text-sm font-semibold"
           />
         </View>
@@ -111,7 +113,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
             className="shrink text-sm text-med-text-main font-semibold grow min-w-0 max-w-full text-right"
             style={{ flexBasis: tokens.layout.cardMinWidth }}
           >
-            {user.legal_id || '—'}
+            {user.legal_id || "—"}
           </Text>
         </View>
 
@@ -130,7 +132,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
             className="shrink text-sm text-med-text-main font-semibold grow min-w-0 max-w-full text-right"
             style={{ flexBasis: tokens.layout.cardMinWidth }}
           >
-            {user.user_phone_number || '—'}
+            {user.user_phone_number || "—"}
           </Text>
         </View>
 
@@ -168,6 +170,13 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
           disabled={activeMode === null}
         />
       </ClaySurface>
+
+      <Button
+        text="Política de tratamiento de datos"
+        variant="outline"
+        onPress={onViewDataPolicy}
+        className="mb-4"
+      />
 
       {/* Botón de Cerrar Sesión */}
       <ClayPressable

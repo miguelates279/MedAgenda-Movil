@@ -1,19 +1,21 @@
-import React from 'react';
-import { ActivityIndicator, ScrollView, Text, View } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import React, { useEffect, useState } from "react";
+import { ActivityIndicator, ScrollView, Text, View } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import {
   Button,
   Card,
   ConfirmModal,
   KeyboardAwareScrollView,
-} from '../../components';
-import { useProfile } from '../../hooks/useProfile';
-import { LoginForm } from './components/LoginForm';
-import { RegisterForm } from './components/RegisterForm';
-import { UserProfileView } from './components/UserProfileView';
-import { ModeSelector } from './components/ModeSelector';
-import { ClaySurface, ClayPressable } from '../../components/ClaySurface';
-import { tokens } from '../../theme/tokens';
+} from "../../components";
+import { useProfile } from "../../hooks/useProfile";
+import { LoginForm } from "./components/LoginForm";
+import { RegisterForm } from "./components/RegisterForm";
+import { UserProfileView } from "./components/UserProfileView";
+import { ModeSelector } from "./components/ModeSelector";
+import { ClaySurface, ClayPressable } from "../../components/ClaySurface";
+import { tokens } from "../../theme/tokens";
+import { useDataPolicy } from "../../hooks/useDataPolicy";
+import { DataPolicyModal } from "./components/DataPolicyModal";
 
 export const ProfileScreen: React.FC = () => {
   const {
@@ -38,6 +40,12 @@ export const ProfileScreen: React.FC = () => {
     handleCancelLogout,
     handleConfirmLogout,
   } = useProfile();
+  const [policyVisible, setPolicyVisible] = useState(false);
+  const policyState = useDataPolicy(policyVisible && isAuthenticated);
+
+  useEffect(() => {
+    setPolicyVisible(false);
+  }, [isAuthenticated]);
 
   return (
     <View className="min-w-0 max-w-full flex-1 bg-med-bg">
@@ -59,6 +67,7 @@ export const ProfileScreen: React.FC = () => {
             onSelectMode={handleSelectMode}
             onLogout={handleLogout}
             onCreateClinic={handleCreateClinic}
+            onViewDataPolicy={() => setPolicyVisible(true)}
           />
         ) : (
           <ScrollView
@@ -78,6 +87,12 @@ export const ProfileScreen: React.FC = () => {
               text="Registrar clínica"
               onPress={handleCreateClinic}
               disabled={activeMode === null}
+              className="mb-4"
+            />
+            <Button
+              text="Política de tratamiento de datos"
+              variant="outline"
+              onPress={() => setPolicyVisible(true)}
               className="mb-4"
             />
 
@@ -114,7 +129,7 @@ export const ProfileScreen: React.FC = () => {
                   </Text>
                   <Text className="text-sm text-med-text-muted text-center mb-5 leading-relaxed">
                     {profileError ||
-                      'Ocurrió un problema al obtener los datos personales de tu cuenta. Tu sesión continúa activa.'}
+                      "Ocurrió un problema al obtener los datos personales de tu cuenta. Tu sesión continúa activa."}
                   </Text>
 
                   <View className="w-full gap-3">
@@ -140,19 +155,19 @@ export const ProfileScreen: React.FC = () => {
           {/* Pestañas de Iniciar Sesión / Registrarse para Invitados */}
           <ClaySurface className="flex-row bg-med-bg border-b border-med-border-light rounded-none">
             <ClayPressable
-              onPress={() => setTab('login')}
+              onPress={() => setTab("login")}
               className={`min-w-0 max-w-full min-h-touch flex-1 py-3 items-center border-b-2 ${
-                tab === 'login' ? 'border-med-primary' : 'border-transparent'
+                tab === "login" ? "border-med-primary" : "border-transparent"
               }`}
               accessibilityRole="tab"
-              accessibilityState={{ selected: tab === 'login' }}
+              accessibilityState={{ selected: tab === "login" }}
               accessibilityLabel="Pestaña Iniciar Sesión"
             >
               <Text
                 className={`text-base ${
-                  tab === 'login'
-                    ? 'text-med-primary font-bold'
-                    : 'text-med-text-muted font-medium'
+                  tab === "login"
+                    ? "text-med-primary font-bold"
+                    : "text-med-text-muted font-medium"
                 }`}
               >
                 Iniciar Sesión
@@ -160,19 +175,19 @@ export const ProfileScreen: React.FC = () => {
             </ClayPressable>
 
             <ClayPressable
-              onPress={() => setTab('register')}
+              onPress={() => setTab("register")}
               className={`min-w-0 max-w-full min-h-touch flex-1 py-3 items-center border-b-2 ${
-                tab === 'register' ? 'border-med-primary' : 'border-transparent'
+                tab === "register" ? "border-med-primary" : "border-transparent"
               }`}
               accessibilityRole="tab"
-              accessibilityState={{ selected: tab === 'register' }}
+              accessibilityState={{ selected: tab === "register" }}
               accessibilityLabel="Pestaña Registrarse"
             >
               <Text
                 className={`text-base ${
-                  tab === 'register'
-                    ? 'text-med-primary font-bold'
-                    : 'text-med-text-muted font-medium'
+                  tab === "register"
+                    ? "text-med-primary font-bold"
+                    : "text-med-text-muted font-medium"
                 }`}
               >
                 Registrarse
@@ -189,14 +204,25 @@ export const ProfileScreen: React.FC = () => {
               ver tu historial.
             </Text>
 
-            {tab === 'login' ? (
-              <LoginForm onSwitchToRegister={() => setTab('register')} />
+            {tab === "login" ? (
+              <LoginForm onSwitchToRegister={() => setTab("register")} />
             ) : (
-              <RegisterForm onSwitchToLogin={() => setTab('login')} />
+              <RegisterForm onSwitchToLogin={() => setTab("login")} />
             )}
           </KeyboardAwareScrollView>
         </View>
       )}
+
+      <DataPolicyModal
+        visible={policyVisible}
+        onClose={() => setPolicyVisible(false)}
+        policy={policyState.policy}
+        loading={policyState.loading}
+        error={policyState.error}
+        onRetry={() => {
+          void policyState.reload();
+        }}
+      />
 
       {/* Modal de Confirmación de Cierre de Sesión */}
       <ConfirmModal
