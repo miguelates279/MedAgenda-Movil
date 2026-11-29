@@ -91,6 +91,24 @@ export const SelectModal: React.FC<SelectModalProps> = ({
       depth="dialog"
       className="flex-1 min-h-0 overflow-hidden bg-med-bg rounded-t-dialog"
     >
+      <View className="shrink-0 flex-row justify-between items-center px-4 pt-2 pb-2 border-b border-med-border-light">
+        <Text
+          className="text-base font-bold text-med-text-main flex-1 min-w-0 mr-2"
+          accessibilityRole="header"
+        >
+          {title}
+        </Text>
+        <ClayPressable
+          onPress={onClose}
+          className="shrink-0 min-w-touch min-h-touch items-center justify-center rounded-control bg-med-bg"
+          accessibilityRole="button"
+          accessibilityLabel={`Cerrar ${title}`}
+        >
+          <Text className="text-lg text-med-text-muted font-semibold">
+            ✕
+          </Text>
+        </ClayPressable>
+      </View>
       <FlatList
         className="flex-1 min-h-0"
         data={loading ? [] : filteredItems}
@@ -101,37 +119,16 @@ export const SelectModal: React.FC<SelectModalProps> = ({
         removeClippedSubviews={false}
         contentContainerClassName="pb-2"
         ListHeaderComponent={
-          <View>
-            <View className="flex-row justify-between items-center px-4 pt-2 pb-2 border-b border-med-border-light">
-              <Text
-                className="text-base font-bold text-med-text-main flex-1 min-w-0 mr-2"
-                accessibilityRole="header"
-              >
-                {title}
-              </Text>
-              <ClayPressable
-                onPress={onClose}
-                className="min-w-touch min-h-touch items-center justify-center rounded-control bg-med-bg"
-                accessibilityRole="button"
-                accessibilityLabel={`Cerrar ${title}`}
-              >
-                <Text className="text-lg text-med-text-muted font-semibold">
-                  ✕
-                </Text>
-              </ClayPressable>
-            </View>
-            <View className="px-4 py-2.5 border-b border-med-border-light">
-              <TextInput
-                value={search}
-                onChangeText={setSearch}
-                placeholder={placeholder}
-                placeholderTextColor={tokens.colors.textLight}
-                accessibilityLabel={`Buscar en ${title}`}
-                className={`${clayClasses.inset} min-h-search bg-med-surface border border-med-border rounded-input px-3 py-2 text-sm text-med-text-main`}
-
-                clearButtonMode="while-editing"
-              />
-            </View>
+          <View className="px-4 py-2.5 border-b border-med-border-light">
+            <TextInput
+              value={search}
+              onChangeText={setSearch}
+              placeholder={placeholder}
+              placeholderTextColor={tokens.colors.textLight}
+              accessibilityLabel={`Buscar en ${title}`}
+              className={`${clayClasses.inset} min-h-search bg-med-surface border border-med-border rounded-input px-3 py-2 text-sm text-med-text-main`}
+              clearButtonMode="while-editing"
+            />
           </View>
         }
         renderItem={({ item }) => {
