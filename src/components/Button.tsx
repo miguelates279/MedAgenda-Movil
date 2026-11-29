@@ -60,36 +60,38 @@ export const Button: React.FC<ButtonProps> = ({
   textStyle,
 }) => {
   const isInteractive = !disabled && !loading;
-  const currentVariant =
-    variantClassNames[variant] || variantClassNames.primary;
+  const currentVariant = disabled
+    ? {
+        base: 'bg-med-surface-muted border border-med-border-light',
+        text: 'text-med-text-soft',
+      }
+    : variantClassNames[variant] || variantClassNames.primary;
 
   return (
     <ClayPressable
       onPress={isInteractive ? onPress : undefined}
       disabled={!isInteractive}
-      className={`min-h-touch min-w-0 max-w-full py-2.5 px-4 rounded-control items-center justify-center flex-row gap-2 ${currentVariant.base} ${
-        disabled ? 'opacity-50' : ''
-      } ${className}`}
+      className={`min-h-touch min-w-0 max-w-full py-2.5 px-4 rounded-control items-center justify-center flex-row gap-2 ${currentVariant.base} ${className}`}
       style={style}
       accessibilityRole="button"
       accessibilityLabel={text}
       accessibilityState={{ disabled: !isInteractive, busy: loading }}
     >
-      {({ pressed }) =>
+      {() =>
         loading ? (
           <ActivityIndicator
             size={tokens.indicator.sm}
             color={
-              variant === 'outline' || variant === 'secondary'
-                ? tokens.colors.primary
-                : tokens.colors.bg
+              disabled
+                ? tokens.colors.textSoft
+                : variant === 'outline' || variant === 'secondary'
+                  ? tokens.colors.primary
+                  : tokens.colors.bg
             }
           />
         ) : (
           <Text
-            className={`text-sm font-semibold shrink text-center ${currentVariant.text} ${
-              pressed && isInteractive ? 'opacity-90' : ''
-            }`}
+            className={`text-sm font-semibold shrink text-center ${currentVariant.text}`}
             style={textStyle}
           >
             {text}

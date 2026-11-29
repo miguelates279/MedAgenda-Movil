@@ -40,12 +40,16 @@ export const ScreenHeader: React.FC<ScreenHeaderProps> = ({
         {canGoBack ? (
           <ClayPressable
             onPress={handleBack}
-            className="min-h-touch flex-row items-center px-2 py-1 -ml-1 rounded-control bg-med-bg active:opacity-70"
+            className="min-h-touch flex-row items-center px-2 py-1 -ml-1 rounded-control bg-med-bg active:bg-med-surface-muted"
             accessibilityRole="button"
             accessibilityLabel="Volver a la pantalla anterior"
             hitSlop={tokens.spacing.xs}
           >
-            <Ionicons name="chevron-back" size={tokens.iconSize[20]} color={tokens.colors.primary} />
+            <Ionicons
+              name="chevron-back"
+              size={tokens.iconSize[20]}
+              color={tokens.colors.primary}
+            />
             <Text className="text-med-primary text-sm font-semibold ml-0.5">
               Volver
             </Text>

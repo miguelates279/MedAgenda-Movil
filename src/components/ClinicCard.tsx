@@ -29,8 +29,12 @@ export const ClinicCard: React.FC<ClinicCardProps> = ({
         />
       </View>
 
-      <Text className="text-sm text-med-text-muted mb-0.5">{clinic.clinic_address}</Text>
-      <Text className="text-sm text-med-text-muted mb-1">{clinic.clinic_phone_number}</Text>
+      <Text className="text-sm text-med-text-muted mb-0.5">
+        {clinic.clinic_address}
+      </Text>
+      <Text className="text-sm text-med-text-muted mb-1">
+        {clinic.clinic_phone_number}
+      </Text>
 
       {clinic.clinic_description ? (
         <Text className="text-xs text-med-text-light mt-1" numberOfLines={2}>
@@ -41,9 +45,12 @@ export const ClinicCard: React.FC<ClinicCardProps> = ({
   );
 
   return (
-    <Card onPress={footer ? undefined : onPress} className={`mb-3 ${className}`}>
+    <Card
+      onPress={footer ? undefined : onPress}
+      className={`mb-3 ${className}`}
+    >
       {footer && onPress ? (
-        <Pressable onPress={onPress} className="active:opacity-90">
+        <Pressable onPress={onPress} className="active:bg-med-surface-muted">
           {clinicContent}
         </Pressable>
       ) : (
@@ -51,7 +58,11 @@ export const ClinicCard: React.FC<ClinicCardProps> = ({
       )}
 
       <View className="mt-2.5 pt-2 border-t border-med-border-light items-end">
-        {footer || <Text className="text-xs font-semibold text-med-primary">Ver doctores y horarios</Text>}
+        {footer || (
+          <Text className="text-xs font-semibold text-med-primary">
+            Ver doctores y horarios
+          </Text>
+        )}
       </View>
     </Card>
   );

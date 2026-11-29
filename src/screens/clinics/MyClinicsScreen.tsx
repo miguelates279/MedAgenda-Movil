@@ -171,7 +171,7 @@ export function MyClinicsScreen() {
                   onPress={() =>
                     router.push(`/clinics/manage/${item.clinic_id}` as any)
                   }
-                  className="min-h-touch max-w-full justify-center active:opacity-90"
+                  className="min-h-touch max-w-full justify-center active:bg-med-surface-muted"
                   accessibilityRole="button"
                   accessibilityLabel={`Gestionar ${item.clinic_name}`}
                 >

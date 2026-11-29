@@ -198,8 +198,8 @@ test("runtime tokens, Tailwind, and native configuration consume the same palett
   );
   assert.ok(palette.has(tokens.colors.primary));
   assert.ok(palette.has(tokens.colors.secondary));
-  assert.equal(tokens.colors.primary.toLowerCase(), "#259487");
-  assert.equal(tokens.colors.secondary.toLowerCase(), "#4682b4");
+  assert.equal(tokens.colors.primary.toLowerCase(), "#1d7369");
+  assert.equal(tokens.colors.secondary.toLowerCase(), "#356b96");
   for (const file of [
     "tailwind.config.js",
     "src/theme/tokens.ts",

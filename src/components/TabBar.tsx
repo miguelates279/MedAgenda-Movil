@@ -76,7 +76,9 @@ export const TabBar: React.FC<any> = ({ state, descriptors, navigation }) => {
           };
 
           const displayLabel = options.title || config.label;
-          const iconColor = isFocused ? tokens.colors.primary : tokens.colors.textMuted;
+          const iconColor = isFocused
+            ? tokens.colors.primary
+            : tokens.colors.textMuted;
           const iconName = isFocused ? config.activeIcon : config.inactiveIcon;
 
           const onPress = () => {
@@ -98,14 +100,10 @@ export const TabBar: React.FC<any> = ({ state, descriptors, navigation }) => {
               accessibilityRole="tab"
               accessibilityState={{ selected: isFocused }}
               accessibilityLabel={displayLabel}
-              className="min-h-touch min-w-0 flex-1 items-center justify-center relative mx-1 px-1 py-1 rounded-control bg-med-bg"
+              className="min-h-touch min-w-0 flex-1 items-center justify-center relative mx-1 px-1 py-1 rounded-control bg-med-bg active:bg-med-surface-muted"
             >
-              {({ pressed }) => (
-                <View
-                  className={`items-center justify-center w-full ${
-                    pressed ? 'opacity-70' : 'opacity-100'
-                  }`}
-                >
+              {() => (
+                <View className="items-center justify-center w-full">
                   {isFocused && (
                     <View className="absolute -top-2 w-8 h-indicator bg-med-primary rounded-full" />
                   )}

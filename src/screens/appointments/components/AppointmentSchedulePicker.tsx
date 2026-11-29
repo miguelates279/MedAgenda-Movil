@@ -207,7 +207,7 @@ export function AppointmentSchedulePicker({
                       ? 'bg-med-primary-surface border-med-primary'
                       : isAvailable
                         ? 'bg-med-bg border-med-border-light'
-                        : 'bg-med-surface-muted border-med-border-light opacity-60'
+                        : 'bg-med-surface-muted border-med-border-light'
                   }`}
                 >
                   <Text

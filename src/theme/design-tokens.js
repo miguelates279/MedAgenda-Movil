@@ -1,10 +1,10 @@
 module.exports = {
   "colors": {
-    "primary": "#259487",
-    "primaryHover": "#4682B4",
+    "primary": "#1d7369",
+    "primaryHover": "#356b96",
     "primaryLight": "#e6f4f2",
-    "primaryDark": "#1d7369",
-    "secondary": "#4682B4",
+    "primaryDark": "#155e56",
+    "secondary": "#356b96",
     "primarySurface": "#f0fdfa",
     "primaryBorder": "#ccfbf1",
     "primaryBorderStrong": "#99f6e4",
@@ -16,9 +16,9 @@ module.exports = {
     "borderLight": "#e5e7eb",
     "textMain": "#171717",
     "textMuted": "#4b5563",
-    "textSoft": "#6b7280",
+    "textSoft": "#5b6574",
     "textStrong": "#374151",
-    "textLight": "#9ca3af",
+    "textLight": "#5f6b7a",
     "overlay": "rgba(0,0,0,0.5)",
     "overlaySoft": "rgba(0,0,0,0.4)",
     "transparent": "transparent",
@@ -29,7 +29,7 @@ module.exports = {
       "text": "#065f46",
       "badgeBg": "#d1fae5",
       "badgeText": "#047857",
-      "accent": "#059669"
+      "accent": "#047857"
     },
     "error": {
       "bg": "#fef2f2",
@@ -37,7 +37,7 @@ module.exports = {
       "text": "#991b1b",
       "badgeBg": "#fee2e2",
       "badgeText": "#b91c1c",
-      "accent": "#dc2626",
+      "accent": "#b91c1c",
       "pressed": "#7f1d1d"
     },
     "warning": {
@@ -45,7 +45,7 @@ module.exports = {
       "border": "#fde68a",
       "text": "#92400e",
       "badgeBg": "#fef3c7",
-      "badgeText": "#b45309"
+      "badgeText": "#92400e"
     },
     "info": {
       "bg": "#eff6ff",

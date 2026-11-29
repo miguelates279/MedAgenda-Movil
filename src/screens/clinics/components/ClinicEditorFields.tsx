@@ -230,7 +230,7 @@ export function ClinicEditorFields({
             accessibilityRole="button"
             accessibilityLabel={`Seleccionar ${item.label.toLowerCase()} de la clínica`}
             accessibilityState={{ disabled: disabled || !item.enabled }}
-            className={`min-h-touch max-w-full rounded-control border border-med-border bg-med-bg p-3 mb-3 ${disabled || !item.enabled ? 'opacity-50' : ''}`}
+            className={`min-h-touch max-w-full rounded-control border border-med-border p-3 mb-3 ${disabled || !item.enabled ? 'bg-med-surface-muted' : 'bg-med-bg'}`}
           >
             <Text className="text-xs font-semibold text-med-text-muted">
               {item.label} *

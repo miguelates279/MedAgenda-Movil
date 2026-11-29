@@ -9,13 +9,18 @@ export interface CardProps {
   onPress?: () => void;
 }
 
-export const Card: React.FC<CardProps> = ({ children, className = '', style, onPress }) => {
+export const Card: React.FC<CardProps> = ({
+  children,
+  className = '',
+  style,
+  onPress,
+}) => {
   if (onPress) {
     return (
       <ClayPressable
         onPress={onPress}
         depth="surface"
-        className={`border border-med-border-light p-4 my-1.5 active:bg-med-surface active:opacity-90 ${className}`}
+        className={`border border-med-border-light p-4 my-1.5 active:bg-med-surface ${className}`}
         style={style}
       >
         {children}

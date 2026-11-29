@@ -243,7 +243,7 @@ export const HomeScreen: React.FC = () => {
             {/* Buscar Clínicas */}
             <ClayPressable
               onPress={navigateToClinics}
-              className="max-w-full min-h-touch flex-1 min-w-action-sm bg-med-primary rounded-clay p-4 active:opacity-90"
+              className="max-w-full min-h-touch flex-1 min-w-action-sm bg-med-primary rounded-clay p-4"
               accessibilityRole="button"
               accessibilityLabel="Buscar Clínicas y Agendar"
             >
@@ -260,7 +260,7 @@ export const HomeScreen: React.FC = () => {
               <Text className="text-sm font-bold text-med-on-primary">
                 Buscar Clínicas
               </Text>
-              <Text className="text-xs text-med-on-primary/80 mt-1 leading-tight">
+              <Text className="text-xs text-med-on-primary mt-1 leading-tight">
                 Encuentra especialistas disponibles
               </Text>
             </ClayPressable>
