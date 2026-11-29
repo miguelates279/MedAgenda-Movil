@@ -69,7 +69,11 @@ export function TodayAgendaSection({
                 Agenda de hoy
               </Text>
               <Badge
-                text={`${todayAppointments.length} citas`}
+                text={
+                  loading || error
+                    ? '— citas'
+                    : `${todayAppointments.length} citas`
+                }
                 variant="info"
               />
             </View>

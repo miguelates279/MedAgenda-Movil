@@ -198,7 +198,7 @@ export function DoctorDashboardScreen() {
                     Citas en rango
                   </Text>
                   <Text className="text-2xl font-black text-med-text-main">
-                    {stats.totalUpcoming}
+                    {loading || appointmentsError ? '—' : stats.totalUpcoming}
                   </Text>
                 </View>
               </ClaySurface>
@@ -219,7 +219,9 @@ export function DoctorDashboardScreen() {
                     Pacientes
                   </Text>
                   <Text className="text-2xl font-black text-med-text-main">
-                    {stats.totalPatients}
+                    {loading || patientHistoriesError || prescriptionsError
+                      ? '—'
+                      : stats.totalPatients}
                   </Text>
                 </View>
               </ClaySurface>
@@ -252,7 +254,7 @@ export function DoctorDashboardScreen() {
                     Cargando citas...
                   </Text>
                 </Card>
-              ) : appointmentsByClinic.length === 0 ? (
+              ) : appointmentsByClinic.length === 0 && !appointmentsError ? (
                 <Card className="p-5 items-center justify-center">
                   <Text className="text-xs text-med-text-soft">
                     No hay citas en el rango de fechas seleccionado.
