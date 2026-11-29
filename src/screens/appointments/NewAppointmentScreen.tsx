@@ -24,6 +24,9 @@ export function NewAppointmentScreen() {
     doctorFullName,
     doctorSpecialtyName,
     loadingDetails,
+    detailsError,
+    detailsReady,
+    retryDetails,
     control,
     handleSubmit,
     selectedSlot,
@@ -111,7 +114,23 @@ export function NewAppointmentScreen() {
               color={tokens.colors.primary}
               className="py-2"
             />
-          ) : (
+          ) : detailsError ? (
+            <View className="min-w-0 max-w-full">
+              <Text
+                className="text-sm text-med-error-badge-text mb-3"
+                accessibilityRole="alert"
+              >
+                {detailsError}
+              </Text>
+              <Button
+                text="Reintentar información"
+                variant="outline"
+                onPress={() => {
+                  void retryDetails();
+                }}
+              />
+            </View>
+          ) : detailsReady ? (
             <>
               <View className="flex-row items-start mb-2">
                 <Text className="min-w-0 max-w-full shrink text-lg mr-2 mt-0.5">
@@ -122,7 +141,7 @@ export function NewAppointmentScreen() {
                     Clínica
                   </Text>
                   <Text className="text-sm font-bold text-med-text-main">
-                    {clinic?.clinic_name || `Clínica #${clinicId}`}
+                    {clinic?.clinic_name}
                   </Text>
                   {clinic?.clinic_address && (
                     <Text className="text-xs text-med-text-muted mt-0.5">
@@ -149,12 +168,12 @@ export function NewAppointmentScreen() {
                 </View>
               </View>
             </>
-          )}
+          ) : null}
         </Card>
 
         <AppointmentSchedulePicker
           availability={appointmentForm}
-          disabled={submitting}
+          disabled={submitting || !detailsReady}
         />
 
         {selectedSlot ? (
@@ -179,12 +198,15 @@ export function NewAppointmentScreen() {
             <Text className="text-med-error-text text-xs">{scheduleError}</Text>
           </ClaySurface>
         ) : null}
-
       </KeyboardAwareScrollView>
 
       {!keyboardVisible ? (
         <View className="bg-med-bg border-t border-med-border-light px-4 pt-3 pb-3">
-          {selectedSlot ? null : (
+          {!detailsReady ? (
+            <Text className="text-xs text-med-text-soft text-center mb-2">
+              Verifica la clínica y el especialista para continuar.
+            </Text>
+          ) : selectedSlot ? null : (
             <Text className="text-xs text-med-text-soft text-center mb-2">
               Selecciona un horario disponible para continuar.
             </Text>
@@ -193,7 +215,7 @@ export function NewAppointmentScreen() {
             text={submitting ? 'Agendando cita...' : 'Confirmar y Guardar Cita'}
             onPress={handleSubmit(onSubmit)}
             loading={submitting}
-            disabled={!selectedSlot || submitting}
+            disabled={!detailsReady || !selectedSlot || submitting}
           />
         </View>
       ) : null}

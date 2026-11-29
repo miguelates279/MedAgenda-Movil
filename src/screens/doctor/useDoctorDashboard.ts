@@ -16,6 +16,7 @@ import apiClient from '../../api/client';
 import { useAppointmentAction } from '../../hooks/useAppointmentAction';
 import { usePrescriptionExport } from '../../hooks/usePrescriptionExport';
 import { useFocusedRefresh } from '../../hooks/useFocusedRefresh';
+import { emptyDoctorRecords, mergeDoctorRecords } from './doctorRecords';
 import {
   isAppointmentActive,
   appointmentPatientName,
@@ -31,19 +32,61 @@ export function useDoctorDashboard() {
   const { pdfPending, requestPdfExport } = usePrescriptionExport();
 
   const [loading, setLoading] = useState(false);
-  const [appointments, setAppointments] = useState<DoctorAppointmentView[]>([]);
+  const currentSessionId = apiClient.getSessionId();
+  const [loadedAppointments, setAppointments] = useState<
+    DoctorAppointmentView[]
+  >([]);
+  const [appointmentsSessionId, setAppointmentsSessionId] = useState<
+    number | null
+  >(null);
+  const appointments =
+    appointmentsSessionId === currentSessionId ? loadedAppointments : [];
   const [appointmentsError, setAppointmentsError] = useState<string | null>(
     null,
   );
-  const [patientHistories, setPatientHistories] = useState<PatientHistoryRow[]>(
-    [],
+  const [loadedRecords, setLoadedRecords] = useState(() =>
+    emptyDoctorRecords(currentSessionId),
   );
-  const [prescriptions, setPrescriptions] = useState<PrescriptionDoctorView[]>(
-    [],
+  const records =
+    loadedRecords.sessionId === currentSessionId
+      ? loadedRecords
+      : emptyDoctorRecords(currentSessionId);
+  const patientHistories = records.histories.items;
+  const prescriptions = records.prescriptions.items;
+  const patientHistoriesError = records.histories.error;
+  const prescriptionsError = records.prescriptions.error;
+  const recordsError = [
+    patientHistoriesError,
+    prescriptionsError,
+    records.clinics.error,
+  ]
+    .filter(Boolean)
+    .join('\n');
+  const doctorClinics = useMemo(
+    () =>
+      Array.from(
+        new Map(
+          [
+            ...records.clinics.items.map((clinic) => ({
+              clinicId: clinic.clinic_id,
+              clinicName: clinic.clinic_name,
+            })),
+            ...appointments.map((appointment) => ({
+              clinicId: appointment.clinic_id || 0,
+              clinicName:
+                appointment.clinic_name || `Clínica ${appointment.clinic_id}`,
+            })),
+            ...patientHistories.map((history) => ({
+              clinicId: history.clinic_id,
+              clinicName: history.clinic_name || `Clínica ${history.clinic_id}`,
+            })),
+          ]
+            .filter((clinic) => clinic.clinicId > 0)
+            .map((clinic) => [clinic.clinicId, clinic]),
+        ).values(),
+      ),
+    [records.clinics.items, appointments, patientHistories],
   );
-  const [doctorClinics, setDoctorClinics] = useState<
-    { clinicId: number; clinicName: string }[]
-  >([]);
 
   const [rangeDays, setRangeDays] = useState<number>(14);
   const [patientQuery, setPatientQuery] = useState('');
@@ -95,54 +138,31 @@ export function useDoctorDashboard() {
     setLoading(true);
     setAppointmentsError(null);
     try {
-      let apptsData: DoctorAppointmentView[] = [];
-      let apptsErr: string | null = null;
-      try {
-        apptsData = await doctorsApi.getDoctorAppointments();
-      } catch (err: any) {
-        apptsErr =
-          err?.message || 'No se pudieron cargar las citas del médico.';
-      }
-
-      const [historiesData, doctorPrescriptionsData, userClinicsData] =
-        await Promise.all([
-          doctorsApi.getDoctorPatientHistories().catch(() => []),
-          prescriptionsApi.getDoctorPrescriptions().catch(() => []),
-          clinicsApi.getUserClinics().catch(() => []),
+      const [agenda, histories, prescriptions, clinics] =
+        await Promise.allSettled([
+          doctorsApi.getDoctorAppointments(),
+          doctorsApi.getDoctorPatientHistories(),
+          prescriptionsApi.getDoctorPrescriptions(),
+          clinicsApi.getUserClinics(),
         ]);
 
       if (!current()) return;
       if (agendaGeneration === agendaRequest.current) {
-        setAppointments(apptsData || []);
-        setAppointmentsError(apptsErr);
+        if (agenda.status === 'fulfilled' && Array.isArray(agenda.value)) {
+          setAppointments(agenda.value);
+          setAppointmentsSessionId(sessionId);
+          setAppointmentsError(null);
+        } else {
+          setAppointmentsError('No se pudieron cargar las citas del médico.');
+        }
       }
-      setPatientHistories(historiesData || []);
-      setPrescriptions(doctorPrescriptionsData || []);
-
-      const clinicsFromDoctor = (userClinicsData || []).map((c) => ({
-        clinicId: c.clinic_id,
-        clinicName: c.clinic_name,
-      }));
-
-      const extractedClinics = Array.from(
-        new Map(
-          [
-            ...clinicsFromDoctor,
-            ...(apptsData || []).map((a) => ({
-              clinicId: a.clinic_id || 0,
-              clinicName: a.clinic_name || `Clínica ${a.clinic_id}`,
-            })),
-            ...(historiesData || []).map((h) => ({
-              clinicId: h.clinic_id || 0,
-              clinicName: h.clinic_name || `Clínica ${h.clinic_id}`,
-            })),
-          ]
-            .filter((c) => c.clinicId > 0)
-            .map((c) => [c.clinicId, c]),
-        ).values(),
+      setLoadedRecords((previous) =>
+        mergeDoctorRecords(previous, sessionId, {
+          histories,
+          prescriptions,
+          clinics,
+        }),
       );
-
-      setDoctorClinics(extractedClinics);
     } catch (err: any) {
       if (!current()) return;
       appAlerts.alert(
@@ -169,6 +189,7 @@ export function useDoctorDashboard() {
         request === agendaRequest.current
       ) {
         setAppointments(data || []);
+        setAppointmentsSessionId(sessionId);
         setCurrentDate(new Date());
         setAppointmentsError(null);
       }
@@ -185,6 +206,7 @@ export function useDoctorDashboard() {
   }, [isAuthenticated, activeMode]);
   useFocusedRefresh(refreshAgenda, isAuthenticated && activeMode === 'doctor');
   const { pending, requestAction } = useAppointmentAction(async (state) => {
+    setAppointmentsSessionId(apiClient.getSessionId());
     setAppointments((previous) =>
       previous.map((appointment) =>
         appointment.appointment_id === state.appointment_id
@@ -550,7 +572,7 @@ export function useDoctorDashboard() {
       patientName: appointmentPatientName(appointment),
       clinics: [
         {
-          clinicId: appointment.clinic_id,
+          clinicId: appointment.clinic_id || 0,
           clinicName: appointment.clinic_name,
         },
       ],
@@ -703,6 +725,9 @@ export function useDoctorDashboard() {
     user,
     loading,
     appointmentsError,
+    recordsError,
+    patientHistoriesError,
+    prescriptionsError,
     todayAppointments,
     todayFormattedDate,
     pending,

@@ -16,12 +16,16 @@ import { clayClasses } from '../../theme/clay';
 import { ClaySurface, ClayPressable } from '../../components/ClaySurface';
 import { tokens } from '../../theme/tokens';
 import { PrescriptionPdfActions } from '../../components/PrescriptionPdfActions';
+import { DoctorRecordsFeedback } from './components/DoctorRecordsFeedback';
 
 export function DoctorDashboardScreen() {
   const {
     user,
     loading,
     appointmentsError,
+    recordsError,
+    patientHistoriesError,
+    prescriptionsError,
     todayAppointments,
     todayFormattedDate,
     pending,
@@ -378,6 +382,16 @@ export function DoctorDashboardScreen() {
                 />
               </View>
 
+              {recordsError ? (
+                <DoctorRecordsFeedback
+                  message={recordsError}
+                  loading={loading}
+                  onRetry={() => {
+                    void loadDashboardData();
+                  }}
+                />
+              ) : null}
+
               {loading && patientHistoryGroups.length === 0 ? (
                 <Card className="p-5 items-center justify-center">
                   <ActivityIndicator
@@ -388,7 +402,9 @@ export function DoctorDashboardScreen() {
                     Cargando pacientes e historial...
                   </Text>
                 </Card>
-              ) : patientHistoryGroups.length === 0 ? (
+              ) : patientHistoryGroups.length === 0 &&
+                !patientHistoriesError &&
+                !prescriptionsError ? (
                 <Card className="p-5 items-center justify-center">
                   <Text className="text-xs text-med-text-soft">
                     No se encontraron pacientes con ese nombre o historial.
@@ -437,9 +453,15 @@ export function DoctorDashboardScreen() {
 
                     <View className="mt-2 border-t border-med-border-light pt-3">
                       <Text className="text-xs font-bold text-med-text-soft uppercase mb-2">
-                        Fórmulas Médicas ({group.prescriptions.length})
+                        Fórmulas Médicas
+                        {group.prescriptions.length > 0 ||
+                        (!prescriptionsError && !loading)
+                          ? ` (${group.prescriptions.length})`
+                          : ''}
                       </Text>
-                      {group.prescriptions.length === 0 ? (
+                      {group.prescriptions.length === 0 &&
+                      !prescriptionsError &&
+                      !loading ? (
                         <Text className="text-xs text-med-text-light italic mb-2">
                           Sin recetas registradas para este paciente.
                         </Text>
@@ -639,9 +661,28 @@ export function DoctorDashboardScreen() {
 
                 <View className="mb-4">
                   <Text className="text-xs font-bold text-med-text-main mb-1.5">
-                    Recetas anteriores ({targetPatientPrescriptions.length})
+                    Recetas anteriores
+                    {targetPatientPrescriptions.length > 0 ||
+                    (!prescriptionsError && !loading)
+                      ? ` (${targetPatientPrescriptions.length})`
+                      : ''}
                   </Text>
-                  {targetPatientPrescriptions.length === 0 ? (
+                  {prescriptionsError ? (
+                    <DoctorRecordsFeedback
+                      message={prescriptionsError}
+                      loading={loading}
+                      onRetry={() => {
+                        void loadDashboardData();
+                      }}
+                    />
+                  ) : null}
+                  {loading && targetPatientPrescriptions.length === 0 ? (
+                    <ActivityIndicator
+                      size={tokens.indicator.sm}
+                      color={tokens.colors.primary}
+                    />
+                  ) : targetPatientPrescriptions.length === 0 &&
+                    !prescriptionsError ? (
                     <Text className="text-xs text-med-text-light italic">
                       Este paciente no tiene recetas previas contigo.
                     </Text>
