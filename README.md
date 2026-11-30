@@ -10,7 +10,7 @@ El proyecto utiliza Expo SDK 57, React Native 0.86, Expo Router, TypeScript y Na
 
 - [Descargar MedAgenda-v1.0.apk de la entrega](https://drive.google.com/file/d/14yPtYtOg1QsSHOXsW7pGWazr2jY-9oAR/view). Su acceso depende de los permisos de Drive del curso.
 - API desplegada: <https://med-agenda-1-three.vercel.app>.
-- [Repositorio del backend](https://github.com/PirrY/MedAgenda), en la subcarpeta `Backend-MedAgenda`.
+- [Repositorio del backend](https://github.com/miguelates279/MedAgenda-1), en la subcarpeta `Backend-MedAgenda`.
 
 Para evaluar la aplicación, instala el APK en Android y utiliza las cuentas DEMO del LEEME de la entrega. El APK se conecta al backend desplegado y no necesita Metro. Las contraseñas de prueba y los secretos operativos no se publican en este repositorio.
 
