@@ -2,6 +2,7 @@ import '../src/polyfills';
 import React from 'react';
 import '../global.css';
 import { Stack } from 'expo-router';
+import { NavigationBar } from 'expo-navigation-bar';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { AuthProvider, useAuth } from '../src/context/AuthContext';
@@ -48,6 +49,7 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <AuthProvider>
         <StatusBar style={tokens.statusBarStyle} />
+        <NavigationBar style={tokens.navigationBarStyle} />
         <SafeAreaView
           style={{ flex: 1, backgroundColor: tokens.colors.bg }}
           edges={['top', 'right', 'bottom', 'left']}

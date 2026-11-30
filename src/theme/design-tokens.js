@@ -438,5 +438,6 @@ module.exports = {
     "pageMargin": 32,
     "lineHeight": 1.55
   },
-  "statusBarStyle": "dark"
+  "statusBarStyle": "dark",
+  "navigationBarStyle": "dark"
 };

@@ -3,6 +3,7 @@ import definitions from './design-tokens.js';
 export const tokens = {
   ...definitions,
   statusBarStyle: definitions.statusBarStyle as 'dark',
+  navigationBarStyle: definitions.navigationBarStyle as 'dark',
   borderRadius: {
     ...definitions.radius,
     sm: definitions.radius['med-sm'],
